@@ -32,4 +32,10 @@ The elevation grid is the input to the runoff engine. The repository also includ
 - [Verification and acceptance cases](docs/VERIFICATION.md)
 - [Roadmap](docs/ROADMAP.md)
 
-The original source code and documentation are [MIT licensed](LICENSE). The Cape Town terrain excerpt is distributed under the [Copernicus data terms and attribution](map-data/NOTICE.md).
+## Licences and attribution
+
+The original Storm Replay code, including the browser files in `web/`, and the project documentation are covered by the [MIT licence](LICENSE).
+
+The Salt River elevation grid is derived from Copernicus WorldDEM-30. The data licence permits adaptation and redistribution with the required attribution. The full notice ships with the grid and is available offline through the browser footer. [Copernicus data terms and attribution](map-data/NOTICE.md)
+
+The separate OpenStreetMap vector extract is distributed under ODbL 1.0. [OpenStreetMap data terms and attribution](map-data/salt-river-osm/NOTICE.md)
