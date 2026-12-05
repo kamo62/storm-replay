@@ -21,6 +21,10 @@ Open `http://127.0.0.1:4174`. The map and simulator run locally. The app uses th
 
 The 30 m terrain shows broad slopes and depressions. The rain and drains are scenario inputs. Use results to compare the modelled scenarios. Street-level flood estimates require finer terrain, a complete drainage network and observed water levels.
 
+## Offline South African map data
+
+The elevation grid is the input to the runoff engine. The repository also includes a separate OpenStreetMap vector extract for the same Salt River area. It gives future map views roads, buildings, waterways and local labels to draw over the terrain. The vector files are ready for local use and have their own source terms. [Layer inventory, alignment and licences](docs/ZA-MAP-DATA.md)
+
 ## Checks and documentation
 
 - [Model, units and scenario assumptions](docs/MODEL.md)

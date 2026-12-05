@@ -3,6 +3,7 @@
 ## First release
 
 - One pinned Copernicus terrain crop around Salt River, Cape Town.
+- An offline vector extract for the same area, with [source and layer documentation](ZA-MAP-DATA.md).
 - Deterministic Rust simulator with exact water accounting and one editable synthetic drain.
 - Offline browser with matching map scales, a shared timeline and inlet and outlet editing.
 - Fixture provenance, source terms and repeatable acceptance checks.
