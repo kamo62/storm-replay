@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Storm Replay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <h1>Storm Replay</h1>
+        <p>Run the same storm with and without an experimental drain.</p>
+      </div>
+      <div class="location">
+        <strong>Salt River, Cape Town</strong>
+        <span id="map-size">Copernicus GLO-30 terrain</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="controls" aria-labelledby="scenario-title">
+        <h2 id="scenario-title">Storm setup</h2>
+        <form id="scenario">
+          <fieldset disabled id="scenario-controls">
+            <label for="rain">Total rainfall <span class="unit">mm</span></label>
+            <input type="number" id="rain" name="rain" min="0" max="150" step="1" required>
+            <p class="hint">Rain falls over the first 12 minutes.</p>
+
+            <label class="check drain-toggle" for="drain-enabled">
+              <input type="checkbox" id="drain-enabled" checked>
+              Add an experimental drain
+            </label>
+
+            <fieldset id="drain-details">
+              <label for="capacity">Drain capacity <span class="unit">L/s</span></label>
+              <input type="number" id="capacity" name="capacity" min="0" max="5000" step="1" required>
+
+              <fieldset class="endpoint">
+                <legend><span class="key inlet" aria-hidden="true"></span>Inlet</legend>
+                <div class="coordinates">
+                  <label for="inlet-row">Inlet row
+                    <input type="number" id="inlet-row" min="1" step="1" required>
+                  </label>
+                  <label for="inlet-column">Inlet column
+                    <input type="number" id="inlet-column" min="1" step="1" required>
+                  </label>
+                </div>
+                <button type="button" id="pick-inlet" class="pick" aria-pressed="false">Place inlet on map</button>
+              </fieldset>
+
+              <fieldset class="endpoint">
+                <legend><span class="key outlet" aria-hidden="true"></span>Outlet</legend>
+                <label class="check" for="off-map">
+                  <input type="checkbox" id="off-map" checked>
+                  Discharge beyond the map
+                </label>
+                <div id="outlet-details" hidden>
+                  <div class="coordinates">
+                    <label for="outlet-row">Outlet row
+                      <input type="number" id="outlet-row" min="1" step="1" required>
+                    </label>
+                    <label for="outlet-column">Outlet column
+                      <input type="number" id="outlet-column" min="1" step="1" required>
+                    </label>
+                  </div>
+                  <button type="button" id="pick-outlet" class="pick" aria-pressed="false">Place outlet on map</button>
+                </div>
+              </fieldset>
+            </fieldset>
+
+            <button type="submit" id="run">Run storm</button>
+          </fieldset>
+        </form>
+        <p class="status" id="status" role="status">Loading terrain and the first replay…</p>
+        <button type="button" id="retry" class="pick" hidden>Reload demo</button>
+      </aside>
+
+      <section class="replay" id="replay" aria-label="Storm comparison" aria-busy="true">
+        <div class="timeline">
+          <label for="time-step">Replay minute</label>
+          <output id="time-readout" for="time-step">—</output>
+          <input type="range" id="time-step" min="0" max="24" value="12" disabled>
+          <div class="timeline-ticks" aria-hidden="true"><span>0</span><span>12</span><span>24</span></div>
+        </div>
+        <p class="summary" id="run-description">Loading the first storm.</p>
+
+        <div class="maps">
+          <figure>
+            <figcaption id="baseline-label">Without a drain</figcaption>
+            <canvas id="baseline-map" role="img" aria-labelledby="baseline-label" aria-describedby="results">
+              Grid showing the baseline storm. Compare the values below.
+            </canvas>
+            <p class="map-note">Original storm</p>
+          </figure>
+          <figure>
+            <figcaption id="proposed-label">With your changes</figcaption>
+            <canvas id="proposed-map" role="img" aria-labelledby="proposed-label" aria-describedby="results">
+              Grid showing the edited storm. Use the row and column fields to move its inlet or outlet.
+            </canvas>
+            <p class="map-note" id="placement" aria-live="polite">Rows run north to south, columns west to east.</p>
+          </figure>
+        </div>
+
+        <div class="legend" aria-label="Map legend">
+          <span class="legend-title">Water depth (mm)</span>
+          <span><i class="swatch dry"></i>0</span>
+          <span><i class="swatch damp"></i>1–9</span>
+          <span><i class="swatch shallow"></i>10–29</span>
+          <span><i class="swatch pooling"></i>30–99</span>
+          <span><i class="swatch deep"></i>100–299</span>
+          <span><i class="swatch deepest"></i>300+</span>
+        </div>
+
+        <div class="results" id="results">
+          <table>
+            <caption>Comparison at the selected minute</caption>
+            <thead>
+              <tr><th scope="col">Measure</th><th scope="col">Without drain</th><th scope="col">With changes</th></tr>
+            </thead>
+            <tbody id="metrics"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Simplified runoff model with synthetic rainfall and drainage.</span>
+      <a href="/docs/MODEL.md">How the model works</a>
+      <a href="/docs/DATA-SOURCES.md">Terrain source</a>
+      <a href="/map-data/NOTICE.md">Copernicus DEM attribution and terms</a>
+      <p class="credit">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>
